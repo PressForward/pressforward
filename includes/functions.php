@@ -947,6 +947,10 @@ function assign_pf_to_standard_roles() {
 function pf_replace_author_presentation( $author ) {
 	global $post;
 
+	if ( ! $post instanceof WP_Post ) {
+		return $author;
+	}
+
 	if ( 'yes' !== get_option( 'pf_present_author_as_primary', 'yes' ) ) {
 		return $author;
 	}
